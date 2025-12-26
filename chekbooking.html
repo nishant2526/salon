@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="./index.html" />
+    <link rel="stylesheet" href="./salon.css">
+  </head>
+  <body>
+    <nav
+      class="navbar bg-body-white pt-3  container-fluid bg-white"
+    >
+      <div class="container-fluid d-flex justify-content-around">
+        <a class="navbar-brand text-black me-5" style="font-size: 20px"
+          ><i class="bi bi-bootstrap"></i> Belle Salon</a
+        >
+        <form class="d-flex bele" role="search">
+          <button class="btn ms-3 cbuton" type="submit" style="font-size: 15px">
+            <i class="bi bi-calendar4"></i> check booking
+          </button>
+          <button
+            class="btn text-white fw-bold rounded-pill callbtn1"
+            type="submit"
+          >
+            <i class="bi bi-telephone"></i> call us
+          </button>
+        </form>
+      </div>
+    </nav>
+    <!-- -------------------------->
+
+    <div class="container-fluid text-center body2">
+      <div>
+        <h2>Check Your Bookings</h2>
+        <h5 class="text-secondary">
+          Enter your WhatsApp number to view all your appointments and their
+          current status.
+        </h5>
+      </div>
+      <br />
+      <!-- --------------------------- -->
+      <div
+        class="box container rounded-4 bg-white pt-5 d-flex flex-column justify-content-center align-items-center gap-2"
+      >
+        <span class=""> <i class="bi bi-telephone"></i>WhatsApp Number</span>
+        <div
+          action=""
+          class="w-100 d-flex flex-column justify-content-center align-items-center gap-3"
+        >
+          <input
+            class="d-flex"
+            style="height: 40px; width: 80%"
+            type="text"
+            placeholder="+91 xxxxx xxxxx"
+            aria-label="Search"
+            required
+            id="input"
+          />
+          <button
+            class="btn btn-secondary text-center"
+            style="
+              height: 50px;
+              width: 80%;
+              background-color: rgb(231, 71, 140);
+            "
+            id="btn"
+            value="check booking"
+          >
+            Check Booking
+          </button>
+        </div>
+      </div>
+      <br />
+
+      <div id="output"></div>
+      <!-- ----------------->
+      <div class="container mt-5">
+        <h5>Need Help?</h5>
+        <p class="text-secondary">
+          If you have questions about your booking or need to make changes,
+          please contact us.
+        </p>
+      </div>
+      <div class="d-flex justify-content-center align-items-center gap-3">
+        <div>
+          <button type="button" class="btn btn-light">
+            <i class="bi bi-telephone"></i> call (1234) 456-7890
+          </button>
+        </div>
+        <div>
+          <button
+            type="button"
+            style="background-color: rgb(231, 71, 140)"
+            class="btn btn-light text-white"
+          >
+            Email Support
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const btn = document.getElementById("btn");
+    const output = document.getElementById("output");
+
+    btn.addEventListener("click", () => {
+      const input = document.getElementById("input").value;
+      const num = localStorage.getItem("num");
+
+      if (num == input) {
+        output.innerHTML = "Booking confrim";
+      } else {
+        output.innerHTML = `
+          <div class="box container-fluid rounded-4 bg-white pt-5">
+        <i class="bi bi-calendar4 text-secondary"></i>
+        <h5 class="fw-bold">No bookings found</h5>
+        <span class="text-secondary"
+          >We couldn't find any appointments associated with this WhatsApp
+          number.</span
+        >
+        <div class="d-flex justify-content-center gap-3">
+          <a href="./ckeckbooking.html" class="btn btn-secondary ">
+            <button
+              class="btn btn-secondary d-flex text-center"
+            >
+              Check Booking
+            </button>
+          </a>
+          <a href="./index.html" class="btn btn-secondary callbtn1">
+            <button
+              class="btn btn-secondary d-flex text-center border-0 callbtn1"
+             
+            >
+              Book appointments
+            </button>
+          </a>
+        </div>
+      </div>
+      `;
+      }
+    });
+  </script>
+</html>
